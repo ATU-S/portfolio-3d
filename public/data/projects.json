@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "pico",
+    "name": "PICO",
+    "year": "2026",
+    "domain": "ESP8266, Embedded C++",
+    "status": "In build",
+    "color": "mint",
+    "summary": "A desk-sized robot pet with an animated OLED face, built to last days on one battery.",
+    "sourceUrl": null,
+    "glance": [
+      "NodeMCU V1.0 (ESP-12E) with 4 MB flash",
+      "1.3 inch I2C OLED on the SH1106 driver",
+      "18650 cell with a TP4056 charger",
+      "Phone dashboard with over-the-air updates"
+    ],
+    "overview": "PICO, the Personal Interactive Companion Organism, lives on the desk. It shows emotions on an OLED face, tells the time, counts down to exams, keeps notes and reminders, and plays small games. A phone dashboard controls it when Wi-Fi is switched on.",
+    "architecture": [
+      "Buttons and sensors",
+      "Firmware: face, clock and menu",
+      "OLED renderer with eye morphing",
+      "Wi-Fi dashboard, on demand"
+    ],
+    "toolkit": [
+      "Arduino IDE with the ESP8266 core",
+      "SH1106 OLED library",
+      "Light sleep with wake on any button",
+      "Over-the-air firmware updates"
+    ],
+    "challenges": [
+      "The 1.3 inch display came out garbled on the SSD1306 driver, so the firmware moved to the SH1106 library.",
+      "Stretching one 18650 toward 3 to 7 days meant sleeping hard and keeping Wi-Fi off until needed.",
+      "The phone dashboard had to feel fast on mobile, so it ships with far less JavaScript."
+    ]
+  },
+  {
+    "slug": "plantit",
+    "name": "PlantIT",
+    "year": "2026",
+    "domain": "Mobile app, Machine learning",
+    "status": "Project review stage",
+    "color": "leaf",
+    "summary": "An intelligent urban farming companion for balconies, terraces and windows, in Malayalam and English.",
+    "sourceUrl": null,
+    "glance": [
+      "Mobile app for small-space gardening",
+      "Malayalam and English",
+      "CSE Group 11, KMCT College of Engineering"
+    ],
+    "overview": "PlantIT helps people grow food where there is little space: a balcony, a terrace or a window. It is a team project for the CSE department at KMCT College of Engineering, and it builds on published research into explainable crop and fertiliser recommendation.",
+    "architecture": [],
+    "toolkit": [
+      "Base paper: explainable hybrid machine learning for crop and fertiliser recommendation (IEEE Transactions on Sustainable Computing, 2026)"
+    ],
+    "challenges": []
+  },
+  {
+    "slug": "digital-behaviors",
+    "name": "Digital Behaviors",
+    "year": "2026",
+    "domain": "On-device ML, Android",
+    "status": "Built",
+    "color": "sky",
+    "summary": "A privacy-first Android app that turns daily screen use into behavioral insight, with the model running on the phone.",
+    "sourceUrl": "https://github.com/ATU-S/digital-behaviors",
+    "glance": [
+      "Native Android architecture",
+      "TensorFlow Lite inference on the device",
+      "No server-side telemetry"
+    ],
+    "overview": "Digital Behaviors treats screen time as more than one number. It captures how often you switch apps, how volatile your usage is and how long your focus lasts, then shows the pattern at a glance.",
+    "problem": "Standard screen-time monitors ignore context and fragmentation. People lose track of how often they switch between apps, and their focus drops without a clear explanation.",
+    "architecture": [
+      "Android telemetry collector",
+      "Feature extraction pipeline",
+      "TensorFlow Lite inference engine",
+      "Behavioral dashboard"
+    ],
+    "toolkit": [
+      "Android SDK and Kotlin coroutines",
+      "TensorFlow Lite with model quantisation",
+      "Scikit-learn and random forest classifiers",
+      "Encrypted local Room database"
+    ],
+    "challenges": [
+      "Keeping background battery drain low while computing behavior features.",
+      "Quantising the model to run in under 10 ms on mobile hardware.",
+      "Designing a high-contrast dashboard that shows focus trends at a glance."
+    ]
+  },
+  {
+    "slug": "smart-waste-bin",
+    "name": "Smart Waste Bin",
+    "year": "2025",
+    "domain": "Embedded C, IoT",
+    "status": "Built",
+    "color": "sky",
+    "summary": "An automatic segregation bin that tells metal from non-metal with ultrasonic and inductive sensors.",
+    "sourceUrl": "https://github.com/ATU-S/automatic-waste-detection-bin",
+    "glance": [
+      "Arduino and embedded C firmware",
+      "Ultrasonic plus inductive proximity sensing",
+      "High-torque servo gate"
+    ],
+    "overview": "The bin automates segregation at the source. It classifies metallic and non-metallic waste and opens a directional flap, replacing manual sorting mistakes with sensor logic.",
+    "problem": "",
+    "architecture": [
+      "Proximity trigger",
+      "Inductive conductivity check",
+      "Microcontroller decision",
+      "Servo flap"
+    ],
+    "toolkit": [
+      "Embedded C on Arduino",
+      "HC-SR04 ultrasonic and inductive sensors",
+      "PWM servo actuators",
+      "Power management circuitry"
+    ],
+    "challenges": [
+      "Removing sensor jitter and false positives from items dropped quickly.",
+      "Calibrating servo limits so the flap never jams under continuous use.",
+      "Keeping the control loop fast enough to react within 200 ms."
+    ]
+  },
+  {
+    "slug": "e-kart",
+    "name": "E-Kart",
+    "year": "2024",
+    "domain": "Python, Kivy",
+    "status": "Built",
+    "color": "sky",
+    "summary": "A store inventory app with live stock routing, price comparison and recommendations.",
+    "sourceUrl": "https://github.com/ATU-S/CHE-FINAL-PROJECT",
+    "glance": [
+      "Cross-platform Python and Kivy",
+      "Real-time stock sync",
+      "Store comparison and routing"
+    ],
+    "overview": "E-Kart brings inventory tracking, price comparison and navigation into one interface, connecting store managers with shoppers in the aisle.",
+    "problem": "",
+    "architecture": [
+      "Inventory database sync",
+      "Price indexing engine",
+      "Recommendation pipeline",
+      "Mobile client"
+    ],
+    "toolkit": [
+      "Python 3 and Kivy / KivyMD",
+      "SQLite caching and schema design",
+      "Asynchronous networking and APIs"
+    ],
+    "challenges": [
+      "Making the Kivy layout scale across phone and tablet ratios.",
+      "Keeping search fast across hundreds of local SKU records.",
+      "Separating business logic cleanly from the declarative UI."
+    ]
+  }
+]

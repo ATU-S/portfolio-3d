@@ -1,0 +1,251 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { jumpTo, store } from '../store';
+import { resumeUrl } from '../data';
+
+function CopyEmail({ email }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setDone(true);
+      setTimeout(() => setDone(false), 1600);
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+  return (
+    <button type="button" className="btn solid" onClick={copy}>
+      {done ? 'Copied' : 'Copy email'}
+    </button>
+  );
+}
+
+function Rows({ children }) {
+  return <ul className="rows">{children}</ul>;
+}
+
+function Detail({ sec, data }) {
+  const { profile, projects, timeline, education, certificates } = data;
+  switch (sec.kind) {
+    case 'about':
+      return (
+        <ul className="points">
+          {sec.points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+      );
+    case 'project': {
+      const p = projects.find((x) => x.slug === sec.ref);
+      if (!p) return null;
+      return (
+        <>
+          <p className="meta">
+            <span className="chip">{p.status}</span>
+            <span>{p.domain}</span>
+          </p>
+          <div className="actions">
+            <Link className="btn solid" to={`/projects/${p.slug}`}>
+              See project details
+            </Link>
+            {p.sourceUrl && (
+              <a className="btn" href={p.sourceUrl} target="_blank" rel="noreferrer">
+                Source code
+              </a>
+            )}
+          </div>
+        </>
+      );
+    }
+    case 'projects':
+      return (
+        <Rows>
+          {projects
+            .filter((p) => p.slug !== 'pico' && p.slug !== 'plantit')
+            .map((p) => (
+              <li key={p.slug}>
+                <Link className="row-link" to={`/projects/${p.slug}`}>
+                  <span className="rt">{p.name}</span>
+                  <span className="rs">
+                    {p.year}, {p.domain}
+                  </span>
+                </Link>
+              </li>
+            ))}
+        </Rows>
+      );
+    case 'timeline':
+      return (
+        <Rows>
+          {timeline.map((t) => (
+            <li key={t.role + t.org}>
+              <span className="rt">{t.role}</span>
+              <span className="rs">
+                {t.org}, {t.date}
+              </span>
+              <p className="rx">{t.text}</p>
+            </li>
+          ))}
+        </Rows>
+      );
+    case 'education':
+      return (
+        <>
+          <Rows>
+            {education.map((e) => (
+              <li key={e.degree}>
+                <span className="rt">{e.degree}</span>
+                <span className="rs">
+                  {e.institution}, {e.years}, {e.grade}
+                </span>
+              </li>
+            ))}
+          </Rows>
+          <h3 className="sub">Certificates</h3>
+          <Rows>
+            {certificates.map((c) => (
+              <li key={c.title}>
+                {c.url ? (
+                  <a className="row-link" href={c.url} target="_blank" rel="noreferrer">
+                    <span className="rt">{c.title}</span>
+                    <span className="rs">{c.org}</span>
+                  </a>
+                ) : (
+                  <>
+                    <span className="rt">{c.title}</span>
+                    <span className="rs">{c.org}</span>
+                  </>
+                )}
+              </li>
+            ))}
+          </Rows>
+        </>
+      );
+    case 'contact':
+      return (
+        <>
+          <a className="mail" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <div className="actions">
+            <CopyEmail email={profile.email} />
+            <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="btn" href={resumeUrl(profile)} download>
+              Download CV
+            </a>
+          </div>
+          <p className="phone">
+            <a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a>
+          </p>
+        </>
+      );
+    default:
+      return null;
+  }
+}
+
+export default function Overlay({ data }) {
+  const { profile, sections } = data;
+  const n = sections.length;
+  const [active, setActive] = useState(() => Math.round(store.p * (n - 1)));
+  const tipRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      store.p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    };
+    onScroll();
+    store.f = store.p * (n - 1);
+    store.active = Math.round(store.f);
+    setActive(store.active);
+    store.onActive = setActive;
+    store.tipEl = tipRef.current;
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      store.onActive = null;
+      store.tipEl = null;
+    };
+  }, [n]);
+
+  const sec = sections[Math.min(active, n - 1)];
+  const atHero = sec.kind === 'hero';
+
+  return (
+    <div className="overlay">
+      <h1 className="sr-only">{profile.name}, portfolio</h1>
+
+      <header className={`top ${atHero ? 'at-hero' : ''}`}>
+        <button type="button" className="mark" onClick={() => jumpTo(0, n)}>
+          {profile.name}
+        </button>
+        <a className="btn" href={resumeUrl(profile)} download>
+          Download CV
+        </a>
+      </header>
+
+      {atHero ? (
+        <>
+          <div className="hero" key="hero">
+            <p className="name" aria-hidden="true">
+              {profile.name}
+            </p>
+            <p className="lede">{profile.tagline}</p>
+            <p className="status">
+              <span className="sq" aria-hidden="true" />
+              {profile.availability}
+            </p>
+          </div>
+          <p className="hint">Scroll to look around the desk</p>
+        </>
+      ) : (
+        <section className="panel" data-c={sec.color} key={sec.id} aria-label="Current section" aria-live="polite">
+          <div className="tab">
+            <span className="count">
+              {active + 1} of {n}
+            </span>
+            <span>{sec.label}</span>
+          </div>
+          <div className="body">
+            <h2>{sec.title}</h2>
+            <p className="lede">{sec.body}</p>
+            <Detail sec={sec} data={data} />
+          </div>
+        </section>
+      )}
+
+      <div className="tip" ref={tipRef} data-c={sec.color} aria-hidden="true">
+        <i className="dot" />
+        {sec.tip}
+      </div>
+
+      <nav className="ticks" aria-label="Jump to a section">
+        <ul>
+          {sections.map((s, i) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                className="tick"
+                aria-label={s.label}
+                aria-current={i === active ? 'step' : undefined}
+                onClick={() => jumpTo(i, n)}
+              >
+                <span className="tl">{s.label}</span>
+                <span className="bar" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "hero",
+    "stop": "hero",
+    "color": "sky",
+    "label": "Desk",
+    "kind": "hero",
+    "title": "Ananthu S",
+    "body": "Software engineering undergraduate building Android, on-device ML and embedded systems that run on real hardware."
+  },
+  {
+    "id": "about",
+    "stop": "about",
+    "color": "butter",
+    "label": "About",
+    "kind": "about",
+    "title": "Software that touches hardware",
+    "body": "I take an idea from a sketch to something that runs on a board, a phone or both. A hardware diploma first and a CSE degree second means I think about the constraints before the code.",
+    "points": [
+      "Start with the limits: memory, power, latency.",
+      "Connect sensors, models and a usable screen end to end.",
+      "Test under real use, then fix what breaks."
+    ],
+    "tip": "Hardware diploma, then CSE"
+  },
+  {
+    "id": "pico",
+    "stop": "pico",
+    "color": "mint",
+    "label": "PICO",
+    "kind": "project",
+    "ref": "pico",
+    "title": "PICO, a desk pet with a face",
+    "body": "An ESP8266 robot companion for the desk. It shows emotions on an OLED, keeps time and notes, and sleeps on a single 18650 until you press a button.",
+    "tip": "Click the face"
+  },
+  {
+    "id": "plantit",
+    "stop": "plantit",
+    "color": "leaf",
+    "label": "PlantIT",
+    "kind": "project",
+    "ref": "plantit",
+    "title": "PlantIT, an urban farming companion",
+    "body": "A mobile app for growing food on a balcony, terrace or windowsill, in Malayalam and English. Built with my CSE group at KMCT.",
+    "tip": "Balcony gardening app"
+  },
+  {
+    "id": "earlier",
+    "stop": "laptop",
+    "color": "sky",
+    "label": "Earlier builds",
+    "kind": "projects",
+    "title": "Earlier builds",
+    "body": "Three projects that took me from Python scripts to on-device ML and sensor hardware.",
+    "tip": "Three earlier projects"
+  },
+  {
+    "id": "experience",
+    "stop": "board",
+    "color": "coral",
+    "label": "Experience",
+    "kind": "timeline",
+    "title": "Where I have worked and led",
+    "body": "Roles, leadership and internships, newest first.",
+    "tip": "Roles and internships"
+  },
+  {
+    "id": "education",
+    "stop": "books",
+    "color": "lilac",
+    "label": "Education",
+    "kind": "education",
+    "title": "Education and certificates",
+    "body": "Hardware first, then computer science.",
+    "tip": "Degrees and certificates"
+  },
+  {
+    "id": "contact",
+    "stop": "contact",
+    "color": "butter",
+    "label": "Contact",
+    "kind": "contact",
+    "title": "Let's build something",
+    "body": "Email is the fastest way to reach me. I reply within a day.",
+    "tip": "Say hello"
+  }
+]

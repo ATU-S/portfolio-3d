@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2026, now",
+    "role": "Campus Lead",
+    "org": "MuLearn, KMCT College of Engineering",
+    "text": "Leads the MuLearn campus chapter at KMCT.",
+    "current": true
+  },
+  {
+    "date": "2026, now",
+    "role": "Technology Lead",
+    "org": "IEDC, KMCT",
+    "text": "Guides student hardware and software prototypes, shapes architecture choices and takes ideas from napkin sketches to working builds.",
+    "current": true
+  },
+  {
+    "date": "Sep to Nov 2024",
+    "role": "Machine Learning Intern",
+    "org": "Yhills",
+    "text": "Built and benchmarked Python machine learning pipelines, preprocessing tabular data and improving model accuracy across iterations.",
+    "current": false
+  },
+  {
+    "date": "May 2023",
+    "role": "Python Automation Intern",
+    "org": "Propulsion System",
+    "text": "Automated repetitive backend workflows and file parsing with Python scripts.",
+    "current": false
+  }
+]
