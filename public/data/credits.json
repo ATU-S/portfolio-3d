@@ -1,0 +1,37 @@
+{
+  "intro": "A few free 3D models and one environment map make the desk look real. The rest of the scene is built in code.",
+  "items": [
+    {
+      "name": "Potted plant",
+      "by": "Original by Rico Cilliers. Materials by Eric Chadwick, copyright 2024 Darmstadt Graphics Group GmbH.",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionPlant",
+      "note": "Changed for this site: resized, compressed, extra scene objects removed, leaf shading adjusted, and a wind sway added."
+    },
+    {
+      "name": "Teacup and saucer",
+      "by": "Poly Haven and Eric Chadwick.",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionTeacup",
+      "note": "Resized and compressed. The tea and the steam are added in code."
+    },
+    {
+      "name": "Glass vase with flowers",
+      "by": "Vase by Eric Chadwick. Flowers by Rico Cilliers.",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlassVaseFlowers",
+      "note": "Resized and compressed. The glass is redrawn as a light-weight reflection, and the flowers sway in code."
+    },
+    {
+      "name": "Apartment environment map",
+      "by": "Poly Haven, packaged by the Poimandres collective.",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://polyhaven.com/hdris",
+      "note": "Gives the desk its soft window light and the reflections on glaze, metal and glass."
+    }
+  ]
+}

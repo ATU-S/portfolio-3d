@@ -143,6 +143,9 @@ function Detail({ sec, data }) {
           <p className="phone">
             <a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a>
           </p>
+          <p className="credit-note">
+            <Link to="/credits">Credits for the 3D models</Link>
+          </p>
         </>
       );
     default:
@@ -155,11 +158,23 @@ export default function Overlay({ data }) {
   const n = sections.length;
   const [active, setActive] = useState(() => Math.round(store.p * (n - 1)));
   const tipRef = useRef(null);
+  const rootRef = useRef(null);
 
   useEffect(() => {
+    // when scrolling stops between two stops, the camera drifts on to the nearest one
+    let idle = 0;
+    const settle = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (store.reduce || max <= 0 || n < 2) return;
+      const f = (window.scrollY / max) * (n - 1);
+      if (Math.abs(f - Math.round(f)) < 0.02) return;
+      window.scrollTo({ top: (Math.round(f) / (n - 1)) * max, behavior: 'smooth' });
+    };
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       store.p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      window.clearTimeout(idle);
+      idle = window.setTimeout(settle, 380);
     };
     onScroll();
     store.f = store.p * (n - 1);
@@ -167,13 +182,16 @@ export default function Overlay({ data }) {
     setActive(store.active);
     store.onActive = setActive;
     store.tipEl = tipRef.current;
+    store.rootEl = rootRef.current;
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      window.clearTimeout(idle);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       store.onActive = null;
       store.tipEl = null;
+      store.rootEl = null;
     };
   }, [n]);
 
@@ -181,10 +199,10 @@ export default function Overlay({ data }) {
   const atHero = sec.kind === 'hero';
 
   return (
-    <div className="overlay">
+    <div className="overlay" ref={rootRef}>
       <h1 className="sr-only">{profile.name}, portfolio</h1>
 
-      <header className={`top ${atHero ? 'at-hero' : ''}`}>
+      <header className={`top ${atHero ? 'at-hero' : ''} ${sec.kind === 'contact' ? 'at-night' : ''}`}>
         <button type="button" className="mark" onClick={() => jumpTo(0, n)}>
           {profile.name}
         </button>
@@ -197,7 +215,11 @@ export default function Overlay({ data }) {
         <>
           <div className="hero" key="hero">
             <p className="name" aria-hidden="true">
-              {profile.name}
+              {[...profile.name].map((ch, i) => (
+                <span className="ch" style={{ '--i': i }} key={i}>
+                  {ch === ' ' ? '\u00A0' : ch}
+                </span>
+              ))}
             </p>
             <p className="lede">{profile.tagline}</p>
             <p className="status">

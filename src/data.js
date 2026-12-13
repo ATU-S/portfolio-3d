@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const FILES = ['profile', 'sections', 'projects', 'timeline', 'education', 'certificates'];
+const FILES = ['profile', 'sections', 'projects', 'timeline', 'education', 'certificates', 'credits'];
 const base = import.meta.env.BASE_URL || './';
 
 let cache = null;

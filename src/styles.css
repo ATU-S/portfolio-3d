@@ -1,6 +1,6 @@
 :root {
-  --mist: #e9eef5;
-  --paper: #fbfcfe;
+  --mist: #ece9e3;
+  --paper: #fbfaf7;
   --ink: #1c2340;
   --ink2: #4a5273;
   --cobalt: #3354ff;
@@ -190,6 +190,35 @@ a {
   visibility: hidden;
 }
 
+/* the last stop is the room by lamp light: the bar turns light to stay readable on the dark wall */
+.top .mark,
+.top .btn {
+  transition: color 0.8s ease, border-color 0.8s ease, background 0.15s;
+}
+
+.top.at-night .mark,
+.top.at-night .btn {
+  color: #f2ede3;
+}
+
+/* a soft halo keeps the name readable when a dark object drifts behind it */
+.mark {
+  text-shadow: 0 0 12px rgba(236, 233, 227, 0.85), 0 0 3px rgba(236, 233, 227, 0.6);
+}
+
+.top.at-night .mark {
+  text-shadow: 0 0 12px rgba(18, 19, 22, 0.7);
+}
+
+.top.at-night .btn {
+  border-color: rgba(242, 237, 227, 0.6);
+}
+
+.top.at-night .btn:hover {
+  background: #f2ede3;
+  color: var(--ink);
+}
+
 /* ----------------------------------------------------------------- hero */
 
 .hero {
@@ -197,7 +226,6 @@ a {
   left: var(--pad);
   top: clamp(76px, 12vh, 130px);
   max-width: min(960px, calc(100vw - 2 * var(--pad)));
-  animation: rise 0.5s ease-out both;
 }
 
 .hero .name {
@@ -275,7 +303,6 @@ a {
   display: flex;
   flex-direction: column;
   pointer-events: auto;
-  animation: rise 0.28s ease-out both;
 }
 
 .tab {
@@ -733,9 +760,76 @@ a {
   letter-spacing: -0.03em;
 }
 
+/* -------------------------------------------------------------- credits */
+
+.credits-list {
+  list-style: none;
+  margin: clamp(32px, 5vw, 56px) 0 0;
+  padding: 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.credits-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px clamp(24px, 5vw, 72px);
+  padding: 24px 0 26px;
+  border-bottom: 1.5px solid var(--line);
+}
+
+.credits-list h2 {
+  margin: 0;
+  font: 800 clamp(20px, 2.4vw, 26px) / 1.1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.credits-list p {
+  margin: 0 0 6px;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.credits-list .meta {
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+.credits-list .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+
+.credits-list a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+.credits-list a:hover {
+  color: var(--cobalt);
+}
+
+.credit-note {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.credit-note a {
+  color: var(--ink2);
+  text-underline-offset: 3px;
+}
+
+.credit-note a:hover {
+  color: var(--cobalt);
+}
+
 /* --------------------------------------------------------------- mobile */
 
 @media (max-width: 760px) {
+  .credits-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   body {
     font-size: 16px;
   }
@@ -790,11 +884,266 @@ a {
   }
 }
 
+
+/* ------------------------------------------------ motion: hold and reveal */
+
+.overlay {
+  --hold: 1;
+}
+
+/* Text fades out while the camera travels and back in as it arrives. */
+.hero,
+.panel,
+.hint {
+  opacity: var(--hold);
+  transform: translateY(calc((1 - var(--hold)) * 16px));
+  will-change: opacity, transform;
+}
+
+.overlay[data-moving='1'] .panel {
+  pointer-events: none;
+}
+
+.top {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.5s;
+}
+
+body.entered .top,
+.no-webgl .top {
+  opacity: 1;
+}
+
+/* The name arrives letter by letter once the loading screen lifts. */
+.hero .ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.3em) rotate(3deg);
+  filter: blur(6px);
+}
+
+body.entered .hero .ch {
+  animation: chIn 1.05s cubic-bezier(0.2, 0.85, 0.2, 1) forwards;
+  animation-delay: calc(0.45s + var(--i) * 55ms);
+}
+
+.hero .lede,
+.hero .status {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+body.entered .hero .lede {
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.85, 0.2, 1) 1.15s forwards;
+}
+
+body.entered .hero .status {
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.85, 0.2, 1) 1.3s forwards;
+}
+
+@keyframes chIn {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------- loading */
+
+html.is-loading {
+  overflow: hidden;
+}
+
+/* A dark room with a desk lamp. The lamp clicks on when everything is ready, then the screen fades
+   out over the real scene, where the same lamp clicks on. */
+.loader {
+  --lamp: #ffc982;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  background: #121316;
+  color: #ece8df;
+  overflow: hidden;
+  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 1.15s;
+}
+
+.loader.is-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ld-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 34% 40% at 50% 41%, rgba(255, 201, 130, 0.2), rgba(255, 201, 130, 0) 72%);
+  pointer-events: none;
+}
+
+.ld-lamp {
+  position: relative;
+  width: clamp(130px, 15vw, 170px);
+  height: auto;
+  overflow: visible;
+  margin-bottom: 6px;
+}
+
+.ld-desk {
+  fill: none;
+  stroke: #2a2c31;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ld-base,
+.ld-joint {
+  fill: #2f3238;
+}
+
+.ld-arm {
+  fill: none;
+  stroke: #3a3d44;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ld-shade {
+  fill: #403f3b;
+  stroke: #403f3b;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ld-bulb {
+  fill: #5a574f;
+}
+
+.ld-shade-on {
+  fill: #f1e5ca;
+  stroke: #f1e5ca;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ld-bulb-on {
+  fill: #fff3d2;
+}
+
+.ld-halo {
+  fill: var(--lamp);
+  opacity: 0.85;
+}
+
+.ld-pool {
+  fill: rgba(255, 201, 130, 0.38);
+}
+
+/* everything that belongs to the lit lamp starts off, then clicks on with a quick flicker */
+.ld-lit {
+  opacity: 0;
+}
+
+.loader.is-ready .ld-lit,
+.loader.is-out .ld-lit {
+  animation: ldClick 0.75s linear both;
+}
+
+.ld-name {
+  margin: 0;
+  font: 700 clamp(22px, 2.6vw, 28px) / 1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.ld-meter {
+  width: clamp(170px, 22vw, 240px);
+}
+
+.ld-track {
+  height: 2px;
+  background: rgba(236, 232, 223, 0.16);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.ld-fill {
+  display: block;
+  height: 100%;
+  background: #ece8df;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: background-color 0.4s;
+}
+
+.loader.is-ready .ld-fill,
+.loader.is-out .ld-fill {
+  background: var(--lamp);
+}
+
+.ld-msg {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 0;
+  font: 500 14px / 1.2 var(--body);
+  color: #8f8b82;
+}
+
+.ld-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-pct b {
+  font-weight: 500;
+  color: #ece8df;
+}
+
+@keyframes ldClick {
+  0% {
+    opacity: 0;
+  }
+  9% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 0.12;
+  }
+  31% {
+    opacity: 1;
+  }
+  39% {
+    opacity: 0.45;
+  }
+  54%,
+  100% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .hero .ch,
+  .hero .lede,
+  .hero .status {
+    opacity: 1;
+    transform: none;
+    filter: none;
   }
 }

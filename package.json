@@ -13,6 +13,8 @@
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",
     "@fontsource-variable/hanken-grotesk": "^5.2.0",
     "@react-three/fiber": "^9.1.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.5.0",
