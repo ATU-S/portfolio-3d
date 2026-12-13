@@ -976,7 +976,7 @@ html.is-loading {
   background: #121316;
   color: #ece8df;
   overflow: hidden;
-  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 1.15s;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.5s;
 }
 
 .loader.is-out {

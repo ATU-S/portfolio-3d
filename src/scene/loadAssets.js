@@ -13,7 +13,7 @@ export function parseAssets() {
     parsed = fetchAssets().then(async (raw) => {
       const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
       const out = { plant: null, teacup: null, vase: null, env: null };
-      await Promise.all(
+      const modelWork = Promise.all(
         ['plant', 'teacup', 'vase'].map(async (key) => {
           if (!raw[key]) return;
           try {
@@ -23,7 +23,8 @@ export function parseAssets() {
           }
         })
       );
-      if (raw.env) {
+      const envWork = (async () => {
+        if (!raw.env) return;
         const url = URL.createObjectURL(new Blob([raw.env]));
         try {
           const tex = await new EXRLoader().loadAsync(url);
@@ -34,7 +35,8 @@ export function parseAssets() {
         } finally {
           URL.revokeObjectURL(url);
         }
-      }
+      })();
+      await Promise.all([modelWork, envWork]);
       return out;
     });
   }

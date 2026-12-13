@@ -308,7 +308,7 @@ function Ready() {
       }
       await new Promise((resolve) => {
         let n = 0;
-        const step = () => (n++ >= 3 ? resolve() : requestAnimationFrame(step));
+        const step = () => (n++ >= 1 ? resolve() : requestAnimationFrame(step));
         requestAnimationFrame(step);
       });
       if (live) bootSet('scene');
