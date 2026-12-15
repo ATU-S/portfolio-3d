@@ -7,6 +7,8 @@ export const FILES = {
   plant: { url: 'models/plant.glb', bytes: 952140 },
   teacup: { url: 'models/teacup.glb', bytes: 318656 },
   vase: { url: 'models/vase.glb', bytes: 218464 },
+  laptop: { url: 'models/laptop.glb', bytes: 342016 },
+  desk: { url: 'models/desk.glb', bytes: 215040 },
   env: { url: 'hdri/apartment.exr', bytes: 100399 },
 };
 

@@ -250,7 +250,7 @@ export default function Overlay({ data }) {
         {sec.tip}
       </div>
 
-      <nav className="ticks" aria-label="Jump to a section">
+      <nav className={`ticks ${sec.kind === 'contact' ? 'at-night' : ''}`} aria-label="Jump to a section">
         <ul>
           {sections.map((s, i) => (
             <li key={s.id}>

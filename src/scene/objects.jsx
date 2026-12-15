@@ -103,9 +103,18 @@ function Clock() {
   );
 }
 
-export function Room() {
+export function Room({ model }) {
   const wall = useMemo(() => plasterTex(), []);
   const wood = useMemo(() => woodTex(), []);
+  const desk = useMemo(() => {
+    if (!model) return null;
+    // the desktop surface is the scene's y = 0 (everything on the desk sits there); the real desk's
+    // own top face has to land on that line, with its legs reaching down to the floor
+    const g = prepare(model, { width: 7.8 });
+    const box = new THREE.Box3().setFromObject(g.userData.obj);
+    g.position.y = -box.max.y;
+    return g;
+  }, [model]);
   const topGeo = useMemo(() => {
     const w = 7.8 - 0.03;
     const h = 2.7 - 0.03;
@@ -134,21 +143,27 @@ export function Room() {
         <Mat c={C.mist} rough={0.96} bumpMap={wall} bumpScale={0.6} />
       </mesh>
       <Box s={[60, 0.3, 0.08]} c="#F3F1EC" rough={0.6} position={[0, -2.15, -1.42]} />
-      <Slab s={[7.8, 2.7, 0.16]} r={0.14} c="#D9B98E" rough={0.6} position={[0, -0.08, -0.05]} />
-      <mesh geometry={topGeo} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0012, -0.05]} receiveShadow>
-        <meshPhysicalMaterial
-          map={wood}
-          bumpMap={wood}
-          bumpScale={0.35}
-          roughness={0.58}
-          clearcoat={0.22}
-          clearcoatRoughness={0.4}
-        />
-      </mesh>
-      <Box s={[7.4, 0.2, 0.06]} c={C.birchDark} rough={0.6} position={[0, -0.26, 1.24]} />
-      {legs.map(([x, z]) => (
-        <Box key={`${x}${z}`} s={[0.16, 2.14, 0.16]} c={C.birchDark} rough={0.6} position={[x, -1.23, z]} />
-      ))}
+      {desk ? (
+        <primitive object={desk} position={[0, 0, -0.05]} />
+      ) : (
+        <>
+          <Slab s={[7.8, 2.7, 0.16]} r={0.14} c="#D9B98E" rough={0.6} position={[0, -0.08, -0.05]} />
+          <mesh geometry={topGeo} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0012, -0.05]} receiveShadow>
+            <meshPhysicalMaterial
+              map={wood}
+              bumpMap={wood}
+              bumpScale={0.35}
+              roughness={0.58}
+              clearcoat={0.22}
+              clearcoatRoughness={0.4}
+            />
+          </mesh>
+          <Box s={[7.4, 0.2, 0.06]} c={C.birchDark} rough={0.6} position={[0, -0.26, 1.24]} />
+          {legs.map(([x, z]) => (
+            <Box key={`${x}${z}`} s={[0.16, 2.14, 0.16]} c={C.birchDark} rough={0.6} position={[x, -1.23, z]} />
+          ))}
+        </>
+      )}
       <Clock />
     </group>
   );
@@ -1186,28 +1201,18 @@ export function Lamp() {
 
   return (
     <group position={[0.95, 0, -1.05]}>
-      <Blob w={1.05} d={0.8} o={0.4} />
-      {/* A weighted, slightly asymmetric base gives the lamp a believable centre of gravity. */}
-      <RBox s={[0.72, 0.12, 0.52]} r={0.06} c="#27313A" position={[0, 0.07, 0]} rough={0.42} metal={0.35} />
-      <mesh position={[0, 0.135, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.2, 0.018, 8, 24]} />
-        <meshStandardMaterial color="#B8894A" roughness={0.35} metalness={0.72} />
-      </mesh>
+      <Blob w={0.9} d={0.9} o={0.4} />
+      <Cyl r={0.26} h={0.08} c="#2B2E33" position={[0, 0.04, 0]} seg={14} rough={0.5} metal={0.5} />
       <group ref={arm} position={[0, 0.08, 0]} rotation={[0, 0, -0.25]}>
-        <Box s={[0.075, 0.8, 0.075]} c="#27313A" metal={0.7} rough={0.38} position={[0.04, 0.42, 0]} rotation={[0, 0, 0.12]} />
-        <Ball r={0.075} c="#B8894A" position={[0, 0.84, 0]} metal={0.75} rough={0.28} />
-        <group position={[0, 0.84, 0]} rotation={[0, 0, -0.82]}>
-          <Box s={[0.075, 0.82, 0.075]} c="#27313A" metal={0.7} rough={0.38} position={[0, 0.41, 0]} />
-          <Ball r={0.06} c="#B8894A" position={[0, 0.82, 0]} metal={0.75} rough={0.28} />
-          <group ref={head} position={[0, 0.82, 0]} rotation={[0, 0, 0.68]}>
-            <Cyl rt={0.12} r={0.33} h={0.38} c="#D8C8A8" open double position={[0, -0.16, 0]} seg={18} rough={0.68} />
-            <mesh position={[0, -0.355, 0]} rotation={[Math.PI / 2, 0, 0]}>
-              <torusGeometry args={[0.245, 0.018, 8, 24]} />
-              <meshStandardMaterial color="#B8894A" roughness={0.3} metalness={0.7} />
-            </mesh>
+        <Box s={[0.05, 1.0, 0.05]} c="#2B2E33" metal={0.7} rough={0.45} position={[0, 0.5, 0]} />
+        <Ball r={0.06} c={C.ink} position={[0, 1.0, 0]} metal={0.6} rough={0.3} />
+        <group position={[0, 1.0, 0]} rotation={[0, 0, -0.9]}>
+          <Box s={[0.05, 0.9, 0.05]} c="#2B2E33" metal={0.7} rough={0.45} position={[0, 0.45, 0]} />
+          <group ref={head} position={[0, 0.9, 0]} rotation={[0, 0, 0.75]}>
+            <Cyl rt={0.1} r={0.34} h={0.4} c="#EDE4D0" open double position={[0, -0.15, 0]} seg={14} rough={0.75} />
             <mesh position={[0, -0.28, 0]}>
-              <sphereGeometry args={[0.105, 20, 14]} />
-              <meshStandardMaterial ref={bulb} color="#fff7df" emissive="#ffd48a" emissiveIntensity={0.12} roughness={0.34} />
+              <sphereGeometry args={[0.11, 24, 16]} />
+              <meshStandardMaterial ref={bulb} color="#fff7df" emissive="#ffd48a" emissiveIntensity={0.12} roughness={0.3} />
             </mesh>
             <sprite ref={halo} position={[0, -0.3, 0]} scale={[1.5, 1.5, 1]}>
               <spriteMaterial map={puff} color="#ffc977" transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={0} />

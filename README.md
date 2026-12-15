@@ -33,6 +33,10 @@ Everything you read on the site lives in `public/data/`:
 
 To show your photo in the frame, put the image in `public/` and set `photo` in `profile.json`.
 
+## Design
+
+`DESIGN.md` holds the design system: colours, type scale, spacing, shape and components, each with its value and role. The values are CSS variables at the top of `src/styles.css`; the 3D palette in `src/scene/parts.jsx` mirrors the colours, so change both together.
+
 ## 3D models
 
 The plant, teacup, vase of flowers and the window-light environment are free models. Credits and licences are on the `/credits` page and in `public/data/credits.json`. Keep that page if you keep the plant, which needs attribution (CC BY 4.0).

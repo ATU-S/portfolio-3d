@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
+/* Palette. The neutrals, tints and cobalt are the same hex values as the CSS tokens in
+   styles.css and DESIGN.md, so a label and the object it points at match. Change them together. */
 export const C = {
   mist: '#ECE9E3',
   birch: '#DDBE94',
   birchDark: '#C4A079',
   ink: '#1C2340',
   ink2: '#4A5273',
-  paper: '#FAF8F3',
+  paper: '#FBFAF7',
   mint: '#AFD8BF',
   butter: '#F2D27C',
   coral: '#D9775B',

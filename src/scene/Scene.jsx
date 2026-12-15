@@ -308,7 +308,7 @@ function Ready() {
       }
       await new Promise((resolve) => {
         let n = 0;
-        const step = () => (n++ >= 1 ? resolve() : requestAnimationFrame(step));
+        const step = () => (n++ >= 3 ? resolve() : requestAnimationFrame(step));
         requestAnimationFrame(step);
       });
       if (live) bootSet('scene');
@@ -352,6 +352,7 @@ export default function Scene({ data }) {
     };
   }, []);
   const order = useMemo(() => data.sections.map((s) => s.stop), [data]);
+  store.order = order; // so a prop can tell how far store.f is from its own stop, with no prop drilling
   const earlier = useMemo(
     () => data.projects.filter((p) => p.slug !== 'pico' && p.slug !== 'plantit'),
     [data]

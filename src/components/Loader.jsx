@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { boot, bootTotal, store } from '../store';
 
-// Keep the intro atmospheric without making the portfolio wait for an animation.
-// The loader still waits for the real scene-ready signal below.
-const MIN_MS = 450;
-const HOLD_MS = 180;
-const FADE_MS = 500;
+const MIN_MS = 1500; // long enough to read, short enough not to feel like a wait
+const HOLD_MS = 850; // the lamp is on and the room is still dark: a beat before the curtain lifts
+const FADE_MS = 1150;
 
 /* Loading screen: a dark room with a desk lamp. Progress is real: fonts, data, the 3D code, the models
    and the first frames. At 100% the lamp clicks on, then the screen fades over the actual desk, where

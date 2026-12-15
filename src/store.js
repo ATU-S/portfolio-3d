@@ -12,6 +12,7 @@ export const store = {
   f: 0, // smoothed section position, 0..n-1
   vel: 0, // how fast f is moving, sections per second
   n: 1,
+  order: [], // stop names in scroll order, index matches store.f
   active: 0,
   stop: 'hero', // id of the stop the camera is on
   arrivedAt: 0, // scene time when the camera last settled on a new stop
