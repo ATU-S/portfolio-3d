@@ -2,13 +2,13 @@ import { bootSet } from './store';
 
 const base = import.meta.env.BASE_URL || './';
 
-/* Binary files the 3D scene needs. `bytes` is the file size, used to report real loading progress. */
+/* Binary files the 3D scene needs. `bytes` is the file size, used to report real loading progress.
+   public/models/laptop.glb and desk.glb are not listed on purpose: the scene does not use them yet,
+   and listing them would make every visitor download 557 kB for nothing. Add them here when they are placed. */
 export const FILES = {
   plant: { url: 'models/plant.glb', bytes: 952140 },
   teacup: { url: 'models/teacup.glb', bytes: 318656 },
   vase: { url: 'models/vase.glb', bytes: 218464 },
-  laptop: { url: 'models/laptop.glb', bytes: 342016 },
-  desk: { url: 'models/desk.glb', bytes: 215040 },
   env: { url: 'hdri/apartment.exr', bytes: 100399 },
 };
 

@@ -17,7 +17,7 @@ export const store = {
   stop: 'hero', // id of the stop the camera is on
   arrivedAt: 0, // scene time when the camera last settled on a new stop
   night: still || reduce ? 0 : 1, // 0 day, 1 lamp-lit evening. The first visit opens in the dark, the lamp clicks on, then the day comes up
-  entered: false, // true once the loading screen has left
+  entered: true, // loading screen removed; render immediately
   introDone: still,
   skipIntro: still,
   arrivedStop: null,
@@ -42,7 +42,7 @@ const WEIGHTS = { fonts: 0.06, data: 0.1, chunk: 0.2, assets: 0.34, scene: 0.3 }
 
 export const boot = {
   parts: { fonts: 0, data: 0, chunk: 0, assets: 0, scene: 0 },
-  done: false,
+  done: true,
 };
 
 export function bootSet(key, v = 1) {

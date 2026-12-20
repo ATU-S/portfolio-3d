@@ -5,6 +5,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { fetchAssets } from '../assets';
 
 let parsed = null;
+const NONE = { plant: null, teacup: null, vase: null, env: null };
 
 /* Turns the downloaded bytes into three.js objects once. Anything that fails comes back as null,
    and the scene then uses its built-in version of that object instead. */
@@ -12,9 +13,9 @@ export function parseAssets() {
   if (!parsed) {
     parsed = fetchAssets().then(async (raw) => {
       const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-      const out = { plant: null, teacup: null, vase: null, laptop: null, desk: null, env: null };
+      const out = { ...NONE };
       await Promise.all(
-        ['plant', 'teacup', 'vase', 'laptop', 'desk'].map(async (key) => {
+        ['plant', 'teacup', 'vase'].map(async (key) => {
           if (!raw[key]) return;
           try {
             out[key] = await loader.parseAsync(raw[key], '');
@@ -36,6 +37,10 @@ export function parseAssets() {
         }
       }
       return out;
+    }).catch((err) => {
+      // never leave the scene waiting for models that will not come: it draws its built-in shapes instead
+      console.warn('Models could not be prepared', err);
+      return { ...NONE };
     });
   }
   return parsed;

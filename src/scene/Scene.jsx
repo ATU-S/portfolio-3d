@@ -12,6 +12,9 @@ import { clamp, damp, easeOutQuart, lerp, smoothDamp, smoother, smoothstep, sway
 
 const Effects = lazy(() => import('./Effects'));
 
+// Decode the models as soon as this code arrives, not after the site data has loaded and the scene has mounted.
+parseAssets();
+
 store.focusPoint = new THREE.Vector3(0, 1, 0);
 
 class Boundary extends Component {
@@ -258,8 +261,8 @@ function Rig({ order }) {
     }
 
     const stop = STOPS[order[idx]];
-    // the first visit opens in the dark with the lamp on; a moment after the curtain lifts the day comes up
-    const dawn = store.skipIntro || store.reduce || (tmp.enter !== null && time - tmp.enter > 1.15);
+    // the first visit opens in the dark with the lamp on; as the curtain finishes lifting the day comes up
+    const dawn = store.skipIntro || store.reduce || (tmp.enter !== null && time - tmp.enter > 0.6);
     const wantNight = order[idx] === 'contact' ? 1 : dawn ? 0 : 1;
     store.night = store.reduce ? wantNight : smoothDamp(store.night, wantNight, tmp.nv, dawn ? 0.9 : 0.4, dt);
 
@@ -302,7 +305,8 @@ function Ready() {
     let live = true;
     (async () => {
       try {
-        await gl.compileAsync(scene, camera);
+        // a driver that never reports back must not keep the loading screen up
+        await Promise.race([gl.compileAsync(scene, camera), new Promise((resolve) => setTimeout(resolve, 4000))]);
       } catch {
         /* the first real frame compiles whatever is left */
       }

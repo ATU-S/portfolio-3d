@@ -23,6 +23,12 @@ function load() {
   return pending;
 }
 
+/* Starts the downloads right away, without waiting for a component to ask. A failure is still reported
+   to whoever calls useSiteData; this call only warms the request. */
+export function preloadData() {
+  load().catch(() => {});
+}
+
 export function useSiteData() {
   const [data, setData] = useState(cache);
   const [error, setError] = useState(null);

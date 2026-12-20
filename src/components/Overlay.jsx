@@ -30,11 +30,29 @@ function Detail({ sec, data }) {
   switch (sec.kind) {
     case 'about':
       return (
-        <ul className="points">
-          {sec.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
+        <>
+          <div data-part="0">
+            <p className="lede">{sec.body}</p>
+            <ul className="points">
+              {sec.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+          {profile.skills?.length > 0 && (
+            <div data-part="1">
+              <h3 className="sub">Skills</h3>
+              <dl className="skills">
+                {profile.skills.map((g) => (
+                  <div key={g.label}>
+                    <dt>{g.label}</dt>
+                    <dd>{g.items.join(', ')}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </>
       );
     case 'project': {
       const p = projects.find((x) => x.slug === sec.ref);
@@ -84,7 +102,7 @@ function Detail({ sec, data }) {
               <span className="rs">
                 {t.org}, {t.date}
               </span>
-              <p className="rx">{t.text}</p>
+              {t.current && <p className="rx">{t.text}</p>}
             </li>
           ))}
         </Rows>
@@ -92,16 +110,17 @@ function Detail({ sec, data }) {
     case 'education':
       return (
         <>
+          <div data-part="0">
           <Rows>
             {education.map((e) => (
               <li key={e.degree}>
                 <span className="rt">{e.degree}</span>
-                <span className="rs">
-                  {e.institution}, {e.years}, {e.grade}
-                </span>
+                <span className="rs">{[e.institution, e.years, e.grade].filter(Boolean).join(', ')}</span>
               </li>
             ))}
           </Rows>
+          </div>
+          <div data-part="1">
           <h3 className="sub">Certificates</h3>
           <Rows>
             {certificates.map((c) => (
@@ -120,6 +139,7 @@ function Detail({ sec, data }) {
               </li>
             ))}
           </Rows>
+          </div>
         </>
       );
     case 'contact':
@@ -151,6 +171,30 @@ function Detail({ sec, data }) {
     default:
       return null;
   }
+}
+
+function PanelBody({ sec, data }) {
+  const { profile, certificates } = data;
+  const [view, setView] = useState(0);
+  const labels = sec.kind === 'about' ? ['Intro', 'Skills'] : ['Degrees', 'Certificates'];
+  const twoViews =
+    (sec.kind === 'about' && profile.skills?.length > 0) || (sec.kind === 'education' && certificates?.length > 0);
+  return (
+    <div className="body" data-view={twoViews ? view : undefined}>
+      <h2>{sec.title}</h2>
+      {sec.kind !== 'about' && <p className="lede">{sec.body}</p>}
+      {twoViews && (
+        <div className="switch" role="group" aria-label="Choose what to show">
+          {labels.map((label, i) => (
+            <button key={label} type="button" className="sw" aria-pressed={view === i} onClick={() => setView(i)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <Detail sec={sec} data={data} />
+    </div>
+  );
 }
 
 export default function Overlay({ data }) {
@@ -230,18 +274,14 @@ export default function Overlay({ data }) {
           <p className="hint">Scroll to look around the desk</p>
         </>
       ) : (
-        <section className="panel" data-c={sec.color} key={sec.id} aria-label="Current section" aria-live="polite">
+        <section className="panel" data-c={sec.color} data-kind={sec.kind} key={sec.id} aria-label="Current section" aria-live="polite">
           <div className="tab">
             <span className="count">
               {active + 1} of {n}
             </span>
             <span>{sec.label}</span>
           </div>
-          <div className="body">
-            <h2>{sec.title}</h2>
-            <p className="lede">{sec.body}</p>
-            <Detail sec={sec} data={data} />
-          </div>
+          <PanelBody sec={sec} data={data} />
         </section>
       )}
 

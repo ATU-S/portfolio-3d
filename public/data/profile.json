@@ -1,14 +1,20 @@
 {
   "name": "Ananthu S",
-  "role": "Software engineering undergraduate",
+  "role": "Software developer and engineering undergraduate",
   "tagline": "Android, on-device ML and embedded systems, built to run on real hardware.",
   "availability": "Open to roles and internships",
   "location": "Calicut, Kerala, India",
-  "email": "ananthus1687@gmail.com",
+  "email": "anan1hus@gmail.com",
   "phone": "+919400642545",
   "phoneDisplay": "+91 94006 42545",
   "github": "https://github.com/ATU-S",
   "linkedin": "https://www.linkedin.com/in/atu-s",
   "resumePdf": "Ananthu%20S.pdf",
-  "photo": null
+  "photo": null,
+  "skills": [
+    { "label": "Languages", "items": ["Python", "Kotlin", "Java", "C", "Embedded C"] },
+    { "label": "Technologies", "items": ["Android Studio", "Arduino", "Kivy", "Linux", "Git", "GitHub"] },
+    { "label": "Core concepts", "items": ["Data structures and algorithms", "OOP", "Machine learning", "Computer networks", "IoT"] },
+    { "label": "Databases", "items": ["SQL", "SQLite"] }
+  ]
 }

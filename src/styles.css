@@ -64,6 +64,7 @@
   --pad: clamp(16px, 3vw, 48px);
   --w-page: 1120px;
   --w-panel: 470px;
+  --w-label: 7rem;
   --measure: 60ch;
 
   /* shape: one outline weight, four radii, no shadows */
@@ -386,8 +387,8 @@ a {
   left: var(--pad);
   bottom: var(--pad);
   width: min(var(--w-panel), calc(100vw - 2 * var(--pad)));
-  max-height: calc(100vh - 2 * var(--pad) - 64px);
-  max-height: calc(100svh - 2 * var(--pad) - 64px);
+  max-height: calc(100vh - var(--pad) - 70px); /* its top edge stays just under the wordmark */
+  max-height: calc(100svh - var(--pad) - 70px);
   display: flex;
   flex-direction: column;
   pointer-events: auto;
@@ -535,6 +536,53 @@ a {
 
 .sub + .rows {
   margin-top: var(--s-2);
+}
+
+/* view switch (phones only): two pills, the pressed one takes the section tint */
+.switch {
+  display: none;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+
+.sw {
+  flex: 1;
+  min-height: 36px;
+  padding: var(--s-2) var(--s-3);
+  border: var(--edge);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink);
+  font: var(--type-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sw[aria-pressed='true'] {
+  background: var(--c, var(--paper));
+}
+
+/* skills: a label column and an items column, no separators, so the list stays short */
+.skills {
+  margin-top: var(--s-2);
+  display: grid;
+  gap: var(--s-1);
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: var(--w-label) minmax(0, 1fr);
+  gap: var(--s-3);
+  font: var(--type-small);
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.skills dd {
+  margin: 0;
+  color: var(--ink2);
 }
 
 .mail {
@@ -934,6 +982,7 @@ a {
 @media (max-width: 760px) {
   :root {
     --fs-body: 16px;
+    --w-label: 6.5rem;
   }
 
   .credits-list li {
@@ -944,16 +993,38 @@ a {
     left: var(--s-3);
     bottom: var(--s-3);
     width: calc(100vw - 2 * var(--s-3));
-    max-height: 58vh;
-    max-height: 58svh;
+    max-height: 60vh;
+    max-height: 60svh;
   }
 
   .body {
     padding: var(--s-4);
   }
 
-  .rx {
+  .rx,
+  .points {
     display: none;
+  }
+
+  /* intro lines that only restate the tab are hidden on phones, so the panels fit */
+  .panel[data-kind='timeline'] .lede,
+  .panel[data-kind='projects'] .lede,
+  .panel[data-kind='education'] .lede {
+    display: none;
+  }
+
+  /* two views behind the switch: only the chosen part shows */
+  .switch {
+    display: flex;
+  }
+
+  .body[data-view='0'] [data-part='1'],
+  .body[data-view='1'] [data-part='0'] {
+    display: none;
+  }
+
+  .panel[data-kind='timeline'] .rows li {
+    padding: var(--s-2) 0;
   }
 
   .ticks {
@@ -986,6 +1057,40 @@ a {
   }
 }
 
+
+/* Phones 760px tall or less: smaller headline, tighter padding and rows, so the longest view fits without a scroll inside the panel. */
+@media (max-width: 760px) and (max-height: 760px) {
+  .body {
+    padding: var(--s-3);
+  }
+
+  .body h2 {
+    font: var(--type-h3);
+  }
+
+  .sub {
+    margin-top: var(--s-3);
+  }
+
+  .rows {
+    margin-top: var(--s-2);
+  }
+
+  .rows li {
+    padding: var(--s-1) 0;
+  }
+
+  .panel[data-kind='timeline'] .rows li {
+    padding: var(--s-1) 0;
+  }
+}
+
+/* On short laptop screens the lists use tighter rows, so five roles fit without a scroll inside the panel. */
+@media (min-width: 761px) and (max-height: 780px) {
+  .rows li {
+    padding: var(--s-2) 0;
+  }
+}
 
 /* ------------------------------------------------ motion: hold and reveal */
 
@@ -1062,6 +1167,8 @@ body.entered .hero .status {
 
 html.is-loading {
   overflow: hidden;
+  /* the loader's own dark, so nothing flashes before it mounts (index.html adds this class early) */
+  background: var(--night-bg);
 }
 
 /* A dark room with a desk lamp. The lamp clicks on when everything is ready, then the screen fades
@@ -1085,7 +1192,7 @@ html.is-loading {
   background: var(--night-bg);
   color: var(--night-text);
   overflow: hidden;
-  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 1.15s;
+  transition: opacity var(--ld-fade, 650ms) cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear var(--ld-fade, 650ms);
 }
 
 .loader.is-out {
@@ -1167,7 +1274,7 @@ html.is-loading {
 
 .loader.is-ready .ld-lit,
 .loader.is-out .ld-lit {
-  animation: ldClick 0.75s linear both;
+  animation: ldClick var(--ld-click, 480ms) linear both;
 }
 
 .ld-name {
@@ -1195,7 +1302,7 @@ html.is-loading {
   background: var(--night-text);
   transform-origin: left;
   transform: scaleX(0);
-  transition: background-color 0.4s;
+  transition: background-color 0.2s;
 }
 
 .loader.is-ready .ld-fill,

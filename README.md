@@ -24,14 +24,18 @@ Everything you read on the site lives in `public/data/`:
 
 | File | What it holds |
 | --- | --- |
-| `profile.json` | name, email, links, CV file, photo for the frame |
+| `profile.json` | name, email, links, CV file, photo for the frame, the skills list |
 | `sections.json` | the eight stops and their text |
 | `projects.json` | PICO, PlantIT and the earlier builds |
-| `timeline.json` | the sticky notes on the corkboard |
+| `timeline.json` | the Experience list; the corkboard shows the first four, and only roles marked `current` show their text in the list |
 | `education.json`, `certificates.json` | the books stop |
 | `credits.json` | the credits page |
 
 To show your photo in the frame, put the image in `public/` and set `photo` in `profile.json`.
+
+Skills: each group in `skills` (in `profile.json`) has a `label` and a list of `items`. They show under the About text.
+
+To update the CV, replace `public/Ananthu S.pdf` and keep the file name, so the Download CV links keep working.
 
 ## Design
 
@@ -48,6 +52,18 @@ The files are in `public/models/` and `public/hdri/`. To use a different model:
 3. Wire it into `src/scene/objects.jsx` (`RealPlant`, `Teacup`, `Vase`).
 
 If a model file is missing, the scene falls back to a built-in shape.
+
+## Loading screen
+
+The bar shows real progress: fonts, site data, the 3D code, the models and the first frames. All of them start at
+once, and the only fixed delays are about 1 s at the end (the lamp clicks on, then the screen fades). A fast
+connection or a cached visit takes roughly a second and a half.
+
+`npm run dev` is much slower than the real site because it serves unbundled code with development checks on. To judge
+the loading time, run `npm run build` and then `npm run preview`.
+
+`public/models/laptop.glb` and `desk.glb` are not loaded yet. Add them to `src/assets.js` and `src/scene/loadAssets.js`
+when the scene uses them.
 
 ## Deploy to GitHub Pages
 

@@ -130,7 +130,7 @@ One 4-based scale for padding, gaps and margins.
 
 Page sections use three fluid steps: `--gap-s` (32 to 56px), `--gap-m` (40 to 80px) and `--gap-l` (56 to
 104px). The page gutter is `--pad`, 16 to 48px. Widths: page 1120px (`--w-page`), home panel 470px
-(`--w-panel`).
+(`--w-panel`), skills label column 7rem, 6.5rem on phones (`--w-label`).
 
 ## Shape and depth
 
@@ -173,6 +173,13 @@ is a link: the title turns accent and underlined on hover.
 - Chip: tint fill, `--edge`, pill, 14px 700.
 - Tip: paper fill, `--edge`, pill, with a 1.5px stem to the object.
 
+**Lists.** Rows (`.rows`): a hairline above and between, the title at 700 and a detail line in `--type-small`
+and `--ink2`. Skills (`.skills`, in the About panel): a bold label column (`--w-label`) and an items column in
+`--ink2`, no separators, under the same `--type-label` sub-heading the Certificates list uses. A panel must not
+scroll inside itself at common sizes, so: role text shows for current roles only; on phones the role text, the
+Experience caption and the About bullets are hidden and rows are tighter; on laptops under 780px tall rows are
+tighter too; and a panel may rise to 70px from the top, just under the wordmark.
+
 **Navigation.** Header: wordmark on the left (hidden on the first stop), "Download CV" on the right, both on
 a translucent paper backing, turning light over the dark last stop. Stop ticks on the right edge: a 16px bar, the current stop 36px in
 accent (amber at night), a label chip on hover and focus. Each bar has a 1.5px keyline (paper, or the night
@@ -199,3 +206,5 @@ favicon is an ink tile with a mint peak.
 | `src/styles.css` `:root` | Every token above as a CSS variable. Rules use names, not raw values. |
 | `src/scene/parts.jsx` `C` | The 3D palette: the same neutrals, tints and accent. Change a colour here and in the CSS together. |
 | `index.html` | `theme-color` (`--mist`) and the favicon colours (`--ink`, `--mint`). |
+
+**Phone panels.** On phones (760px wide or less) About and Education show one part at a time behind a two-button switch (`.switch`, `.sw`). The pressed button takes the section tint. Phones 760px tall or less get a compact tier: an h3-size headline, tighter padding and rows. Intro lines that only restate the tab are hidden on phones. Desktop shows everything and has no switch.

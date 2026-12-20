@@ -1,10 +1,9 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useSiteData } from '../data';
-import { boot, bootSet, jumpTo, store } from '../store';
+import { preloadData, useSiteData } from '../data';
+import { bootSet, jumpTo, store } from '../store';
 import { fetchAssets } from '../assets';
 import Overlay from '../components/Overlay';
-import Loader from '../components/Loader';
 
 function hasWebGL() {
   try {
@@ -35,33 +34,31 @@ if (GL) {
   bootSet('scene');
 }
 
-(document.fonts?.load
+// the site data downloads now, in parallel with the 3D code, not after the first render
+preloadData();
+
+const fontsLoaded = document.fonts?.load
   ? Promise.all([
       document.fonts.load('800 20px "Bricolage Grotesque Variable"'),
       document.fonts.load('500 20px "Hanken Grotesk Variable"'),
     ])
-  : Promise.resolve()
-)
+  : Promise.resolve();
+// a slow font file should not block the portfolio: swap in the font when it arrives
+Promise.race([fontsLoaded, new Promise((resolve) => setTimeout(resolve, 2500))])
   .catch(() => {})
   .then(() => bootSet('fonts'));
 
 export default function Home() {
   const { data, error } = useSiteData();
   const location = useLocation();
-  const [loading, setLoading] = useState(!boot.done);
-  const onDone = useCallback(() => setLoading(false), []);
 
   useEffect(() => {
     document.title = 'Ananthu S, software and embedded systems';
     document.body.classList.add('home');
-    if (boot.done) document.body.classList.add('entered');
+    document.body.classList.add('entered');
     if (!GL) document.documentElement.classList.add('no-webgl');
     return () => document.body.classList.remove('home');
   }, []);
-
-  useEffect(() => {
-    if (data) bootSet('data');
-  }, [data]);
 
   useLayoutEffect(() => {
     if (!data) return;
@@ -78,6 +75,11 @@ export default function Home() {
     }
   }, [data, location.state]);
 
+  // Loading the data does not block the rest of the app from rendering.
+  useEffect(() => {
+    if (data) bootSet('data');
+  }, [data]);
+
   const scene = useMemo(() => (GL && data ? <Scene data={data} /> : null), [data]);
 
   if (error) {
@@ -93,7 +95,6 @@ export default function Home() {
           <div className="spacer" style={{ '--n': data.sections.length }} />
         </>
       )}
-      {loading && <Loader onDone={onDone} />}
     </>
   );
 }

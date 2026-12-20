@@ -14,6 +14,13 @@
     "current": true
   },
   {
+    "date": "June 2026",
+    "role": "Developer Intern",
+    "org": "CogniLearn (JHF IT Innovations)",
+    "text": "Hands-on exposure to a professional software team's workflow, and to the tools and technologies the IT industry uses today.",
+    "current": false
+  },
+  {
     "date": "Sep to Nov 2024",
     "role": "Machine Learning Intern",
     "org": "Yhills",
