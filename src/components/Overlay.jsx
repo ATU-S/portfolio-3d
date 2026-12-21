@@ -161,7 +161,7 @@ function Detail({ sec, data }) {
             </a>
           </div>
           <p className="phone">
-            <a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a>
+            <a href={`${profile.phone}`}>{profile.phoneDisplay}</a>
           </p>
           <p className="credit-note">
             <Link to="/credits">Credits for the 3D models</Link>
